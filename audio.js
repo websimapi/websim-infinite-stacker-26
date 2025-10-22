@@ -5,7 +5,6 @@ export class AudioManager {
         this.masterGain = null;
         this.isUnlocked = false;
         this.mediaStreamDestination = null;
-        // this.recordingOffset = -0.1; // Small negative offset to compensate for recording latency
     }
 
     _initializeAudioContext() {
@@ -34,7 +33,7 @@ export class AudioManager {
         }
     }
 
-    playSound(name, volume = 1, time = undefined) {
+    playSound(name, volume = 1) {
         if (!this.isUnlocked || !this.sounds[name] || !this.audioContext) {
             return;
         }
@@ -51,7 +50,8 @@ export class AudioManager {
             gainNode.connect(this.mediaStreamDestination);
         }
         
-        source.start(time);
+        // Use currentTime for proper synchronization in recordings
+        source.start(this.audioContext.currentTime);
     }
 
     unlockAudio() {

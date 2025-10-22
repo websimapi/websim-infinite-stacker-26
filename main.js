@@ -264,12 +264,6 @@ function animate() {
     game.update();
     sky.update();
     
-    // Play sounds that were queued in the last logic step to sync with video
-    const soundsToPlay = game.getAndClearSounds();
-    if (soundsToPlay.length > 0) {
-        soundsToPlay.forEach(sound => audioManager.playSound(sound.name, sound.volume));
-    }
-
     renderer.clear();
 
     // Render sky first with its own camera

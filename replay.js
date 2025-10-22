@@ -7,11 +7,15 @@ export class ReplayRecorder {
         this.recordPromise = null;
 
         try {
-            const combinedStream = this.canvas.captureStream(fps);
+            const videoStream = this.canvas.captureStream(fps);
             
+            let combinedStream;
             if (audioStream && audioStream.getAudioTracks().length > 0) {
-                const audioTrack = audioStream.getAudioTracks()[0];
-                combinedStream.addTrack(audioTrack);
+                const audioTracks = audioStream.getAudioTracks();
+                const videoTracks = videoStream.getVideoTracks();
+                combinedStream = new MediaStream([...videoTracks, ...audioTracks]);
+            } else {
+                combinedStream = videoStream;
             }
 
             const isFirefox = navigator.userAgent.toLowerCase().indexOf('firefox') > -1;
