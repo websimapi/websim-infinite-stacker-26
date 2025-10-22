@@ -149,6 +149,9 @@ export class Game {
             return;
         }
 
+        // Play sound immediately at the start of placement
+        this.audioManager.playSound('place', 0.8);
+
         const isPerfect = (direction === 'x' && newWidth >= prevBlock.width * 0.95) ||
                           (direction === 'z' && newDepth >= prevBlock.depth * 0.95);
 
@@ -185,7 +188,6 @@ export class Game {
 
         this.activeBlock = null;
         this.callbacks.onScoreUpdate(this.stack.length - 1);
-        this.audioManager.playSound('place', 0.8);
         this.spawnNewBlock();
     }
     
@@ -286,8 +288,10 @@ export class Game {
     }
 
     gameOver() {
-        this.gameState = 'gameover';
+        // Play fail sound immediately
         this.audioManager.playSound('fail');
+        
+        this.gameState = 'gameover';
         this.resetStreaks();
 
         if (this.activeBlock) {
