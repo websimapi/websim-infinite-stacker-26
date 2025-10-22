@@ -12,6 +12,7 @@ export class Game {
         this.camera = camera;
         this.callbacks = callbacks;
         this.audioManager = audioManager;
+        this.soundsToPlay = [];
 
         this.stack = [];
         this.overhangs = [];
@@ -185,7 +186,7 @@ export class Game {
 
         this.activeBlock = null;
         this.callbacks.onScoreUpdate(this.stack.length - 1);
-        this.audioManager.playSound('place', 0.8);
+        this.soundsToPlay.push({ name: 'place', volume: 0.8 });
         this.spawnNewBlock();
     }
     
@@ -287,7 +288,7 @@ export class Game {
 
     gameOver() {
         this.gameState = 'gameover';
-        this.audioManager.playSound('fail');
+        this.soundsToPlay.push({ name: 'fail', volume: 1 });
         this.resetStreaks();
 
         if (this.activeBlock) {
@@ -373,6 +374,12 @@ export class Game {
         }
 
         return true;
+    }
+
+    getAndClearSounds() {
+        const sounds = this.soundsToPlay;
+        this.soundsToPlay = [];
+        return sounds;
     }
 
     shatterBlock(overhang) {
